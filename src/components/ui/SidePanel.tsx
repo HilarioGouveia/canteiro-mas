@@ -22,7 +22,7 @@ export const SidePanel: React.FC = () => {
   };
 
   return (
-    <aside className="w-80 lg:w-96 bg-[#111827] border-l border-slate-800 flex flex-col overflow-hidden">
+    <aside className="w-full h-56 md:h-auto md:w-80 lg:w-96 bg-[#111827] border-t md:border-t-0 md:border-l border-slate-800 flex flex-col overflow-hidden shrink-0">
       <div className="flex border-b border-slate-800">
         <button
           onClick={() => setTab('log')}
