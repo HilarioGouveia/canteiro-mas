@@ -24,7 +24,7 @@ export const BottomControls: React.FC = () => {
   ];
 
   return (
-    <footer className="h-14 px-4 bg-[#111827] border-t border-slate-800 flex items-center justify-between gap-3 overflow-x-auto">
+    <footer className="h-14 min-h-14 shrink-0 px-4 bg-[#111827] border-t border-slate-800 flex items-center justify-between gap-3 overflow-x-auto">
       <div className="flex items-center gap-2 shrink-0">
         <button
           onClick={togglePlay}

@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
-import { Terminal, KanbanSquare } from 'lucide-react';
+import { Terminal, KanbanSquare, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { useSimulationStore } from '../../store/useSimulationStore';
 
-export const SidePanel: React.FC = () => {
+type SidePanelProps = {
+  isOpen: boolean;
+  onToggle: () => void;
+};
+
+export const SidePanel: React.FC<SidePanelProps> = ({ isOpen, onToggle }) => {
   const [tab, setTab] = useState<'log' | 'kanban'>('log');
   const { logs, tasks, agents, zones } = useSimulationStore();
 
@@ -22,7 +27,21 @@ export const SidePanel: React.FC = () => {
   };
 
   return (
-    <aside className="w-full h-56 md:h-auto md:w-80 lg:w-96 bg-[#111827] border-t md:border-t-0 md:border-l border-slate-800 flex flex-col overflow-hidden shrink-0">
+    <aside className={`${isOpen ? 'w-full h-56 md:h-auto md:w-80 lg:w-96 border-t md:border-t-0 md:border-l' : 'absolute top-2 right-2 z-50'} min-h-0 bg-[#111827] border-slate-800 flex flex-col overflow-hidden shrink-0`}>
+      <div className="flex justify-end px-2 py-1 border-b border-slate-800">
+        <button
+          type="button"
+          onClick={onToggle}
+          className="px-2 py-1 rounded-md border border-slate-700 text-slate-300 hover:bg-slate-800 text-xs flex items-center gap-1.5"
+          title={isOpen ? 'Fechar painel lateral' : 'Abrir painel lateral'}
+          aria-label={isOpen ? 'Fechar painel lateral' : 'Abrir painel lateral'}
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <PanelRightClose size={14} /> : <PanelRightOpen size={14} />}
+          <span className="hidden sm:inline">{isOpen ? 'Fechar Painel' : 'Abrir Painel'}</span>
+        </button>
+      </div>
+      {isOpen && <>
       <div className="flex border-b border-slate-800">
         <button
           onClick={() => setTab('log')}
@@ -91,6 +110,7 @@ export const SidePanel: React.FC = () => {
           </>
         )}
       </div>
+      </>}
     </aside>
   );
 };

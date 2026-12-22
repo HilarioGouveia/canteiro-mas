@@ -10,7 +10,7 @@ export const TopHud: React.FC = () => {
   const phaseNames = ['', 'Planejamento', 'Fundação', 'Alvenaria A/B', 'Vergas & Laje', 'Inspeção', 'Concluída'];
 
   return (
-    <header className="h-14 px-4 bg-[#111827] border-b border-slate-800 flex items-center justify-between gap-3 z-10 overflow-x-auto">
+    <header className="h-14 shrink-0 px-4 bg-[#111827] border-b border-slate-800 flex items-center justify-between gap-3 z-10 overflow-x-auto">
       <div className="flex items-center gap-2 shrink-0">
         <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
           <HardHat size={18} />
