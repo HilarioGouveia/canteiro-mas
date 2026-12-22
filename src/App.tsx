@@ -10,7 +10,7 @@ export default function App() {
   return (
     <div className="w-screen h-screen h-[100dvh] min-h-0 flex flex-col bg-[#0d1117] overflow-hidden">
       <TopHud />
-      <main className="flex-1 min-h-0 min-w-0 flex flex-col md:flex-row overflow-hidden relative">
+      <main className="flex-1 min-h-0 min-w-0 pb-14 flex flex-col md:flex-row overflow-hidden relative">
         <section className="flex-1 min-h-0 min-w-0 relative">
           <ConstructionScene />
         </section>
